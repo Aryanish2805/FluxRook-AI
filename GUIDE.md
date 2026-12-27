@@ -1,8 +1,8 @@
-# FinStream AI | Phase 8 • React dashboard
+# FluxRook AI | Phase 8 • React dashboard
 
 ## Open the interactive demo
 
-Open FinStream-Demo.html in a desktop or mobile browser. It contains the last 600 of 15,600 seeded simulated transactions scored by the bundled model. The sample uses illustrative receipt times at five events per second. No services or internet are required. Its pipeline tab is offline.
+Open FluxRook-Demo.html in a desktop or mobile browser. It contains the last 600 of 15,600 seeded simulated transactions scored by the bundled model. The sample uses illustrative receipt times at five events per second. No services or internet are required. Its pipeline tab is offline.
 
 ## Run with live simulated events
 
@@ -28,9 +28,9 @@ The dashboard refreshes /api/overview every three seconds. KPIs cover the select
 
 ## Frontend development
 
-Inside web run npm ci and npm run build to regenerate the server page. The separate demo is a fixed snapshot. Use node build.cjs snapshot.json ../FinStream-Demo.html with a synthetic /api/overview response to create a new snapshot. Never use private transaction data for a shareable file.
+Inside web run npm ci and npm run build to regenerate the server page. The separate demo is a fixed snapshot. Use node build.cjs snapshot.json ../FluxRook-Demo.html with a synthetic /api/overview response to create a new snapshot. Never use private transaction data for a shareable file.
 
-# FinStream AI | Phase 7 • Apache Airflow
+# FluxRook AI | Phase 7 • Apache Airflow
 
 ## Start the scheduled stack
 
@@ -72,7 +72,7 @@ The launcher passes arguments through to Docker Compose. For Linux use python3 i
 
 Airflow 2.11.0 ran the actual training and validation tasks locally with a test metadata database. Both schedule contracts passed. A separate Airflow test with stub commands forced the first readiness attempt to fail and used a one-second retry delay. The next attempt succeeded before ingestion and reconciliation ran. Tests cover missing and stale Silver data, pending publication, mismatched totals and replay. The full service stack and Airflow web login still need a Docker integration run.
 
-# FinStream AI | Phase 6 • Fraud scoring
+# FluxRook AI | Phase 6 • Fraud scoring
 
 ## Quick start on Windows
 
@@ -222,7 +222,7 @@ The interactive tubes are inspired by [Kevin Levron’s Tubes Cursor](https://ww
 
 ## Public landing page
 
-The hosted dashboard requires the cloud API. Open FinStream-Demo.html locally for the offline version. The homepage uses Inter typography with Bodoni Moda accents, three scroll stages, a six-node payment diagram, a keyboard-accessible deck and the launcher in launcher.js. Press / to search, navigate with arrows and press Enter, or use 1 through 4 outside the input. The download link saves the self-contained dashboard. The public dashboard supports #transactions, #review, #model and #health deep links. To rebuild it from web/, use node build.cjs snapshot.json ../public/dashboard.html with synthetic data only. Preserve the separate landing page at public/index.html.
+The hosted dashboard requires the cloud API. Open FluxRook-Demo.html locally for the offline version. The homepage uses Inter typography with Bodoni Moda accents, three scroll stages, a six-node payment diagram, a keyboard-accessible deck and the launcher in launcher.js. Press / to search, navigate with arrows and press Enter, or use 1 through 4 outside the input. The download link saves the self-contained dashboard. The public dashboard supports #transactions, #review, #model and #health deep links. To rebuild it from web/, use node build.cjs snapshot.json ../public/dashboard.html with synthetic data only. Preserve the separate landing page at public/index.html.
 
 ## Cloud deployment and checks
 

@@ -1,8 +1,10 @@
-# FinStream AI
+# FluxRook AI
+
+**Follow the money. Flag the risk.**
 
 [Project homepage](https://finstream-aryanish.vercel.app/) · [Explore the dashboard](https://finstream-aryanish.vercel.app/dashboard.html) · [Try the threshold lab](https://finstream-aryanish.vercel.app/evaluation.html) · [Setup and operating guide](GUIDE.md)
 
-FinStream follows simulated payments from ingestion to review. Open **Review queue**, choose a flagged transfer and inspect which features moved its score. In the threshold lab, compare missed cases with false alerts as you adjust the cutoff.
+FluxRook follows simulated payments from ingestion to review. Open **Review queue**, choose a flagged transfer and inspect which features moved its score. In the threshold lab, compare missed cases with false alerts as you adjust the cutoff.
 
 The public dashboard polls a serverless Node API every ten seconds. Railway publishes one synthetic payment per second to a private Kafka broker. A consumer saves the events in SQLite and exposes a [read-only window](https://stream-store-production.up.railway.app/window) and [health check](https://stream-store-production.up.railway.app/health). Vercel scores the latest 600 events with XGBoost and Isolation Forest. The dashboard labels simulator fallback if the feed is stale or unavailable. Guest marks stay in your browser. Sign in with a private workspace key to store marks in Vercel Blob. The downloaded HTML still works offline. The local application streams new simulated events and supports the optional data infrastructure below.
 
@@ -46,4 +48,4 @@ The seeded synthetic split contains 42,000 training, 9,000 validation and 9,000 
 
 Deploy the contents of cloud/ at the deployment root alongside the public/ directory. See GUIDE.md for storage, monitoring and rebuild instructions. Keep database volumes, credentials, real transactions and internal tools off the public site.
 
-The root index.html is the API client. FinStream-Demo.html works offline. Frontend sources are in web/. The GitHub Actions workflow builds the client, runs Python tests and validates the base Compose configuration. GitHub publishing and Vercel deployment are separate operations.
+The root index.html is the API client. FluxRook-Demo.html works offline. Frontend sources are in web/. The GitHub Actions workflow builds the client, runs Python tests and validates the base Compose configuration. GitHub publishing and Vercel deployment are separate operations.

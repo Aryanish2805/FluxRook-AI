@@ -177,3 +177,12 @@ summary,.flowing>a{font-weight:750;letter-spacing:-.045em}
 .steps span:not(.word){font-weight:600}
 @media(max-width:850px){nav.open div{top:100%}.brand{font-size:18px;gap:6px}.brand svg{width:24px}.straps{font-size:9px;letter-spacing:.06em}.steps b{font-size:18px}.steps>div>span{font-size:12px}nav .btn{padding:12px;font-size:10px}nav .btn span{display:none}}
 @media(max-width:540px){.brand{font-size:16px}.brand svg{width:22px}.title .hand{font-size:10px;margin-bottom:7px}.title{top:35%}nav{gap:8px}nav .btn{font-size:9px;letter-spacing:.05em;padding:11px 8px}.menu{font-size:10px}.straps{padding:16px 5vw;gap:12px}.metrics i{font-size:16px}body{font-size:16px}.gallery span{font-size:9px;letter-spacing:.04em}.steps h2{font-size:clamp(30px,5.3svh,44px)}}
+.title{top:35%}
+.title .tagline{margin:.55em auto 0;font:720 clamp(17px,2.05vw,42px)/1.2 Inter,sans-serif;letter-spacing:-.035em;color:#070707}
+@media(min-aspect-ratio: 19/10){h1{font-size:29vh}.title{top:39%}}
+@media(max-width:540px){.title{top:36%}.title .tagline{margin-top:1em}}
+@media(min-aspect-ratio: 3/2){
+ .title{top:33.5%}
+ .hero .still{height:111%;object-position:center top}
+ h1{font-size:min(16vw,28svh)}
+}

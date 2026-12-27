@@ -45,7 +45,7 @@ function exportRows(rows){
  const quote=v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"'
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([[keys.join(','),...rows.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\r\n')],{type:'text/csv'}))
- a.download='finstream-transactions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ a.download='fluxrook-transactions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function Trend({rows,unit}){
  const [metric,set]=state('Volume'),[hover,over]=state(null)
@@ -141,7 +141,7 @@ function App(){
  let active=true,t
  async function load(){if(document.hidden){t=setTimeout(load,5000);return}try{const res=await fetch('/api/overview',{signal:AbortSignal.timeout(8000)});if(!res.ok)throw Error();const v=await res.json();if(active){data(v);fail(false)}}catch{if(active)fail(true)}finally{if(active)t=setTimeout(load,hosted?10000:3000)}}
  load();return()=>{active=false;clearTimeout(t)}},[paused])
- if(!d)return <main><h2>{failed?'Unable to reach FastAPI. Retrying…':'Loading FinStream…'}</h2></main>
+ if(!d)return <main><h2>{failed?'Unable to reach FastAPI. Retrying…':'Loading FluxRook…'}</h2></main>
  const rows=d.rows.slice(0,count),review=rows.filter(r=>r.review),unit=d.source==='PaySim'?'':'₹',md=d.model
  const result=(page===2?review:rows).filter(r=>(filter==='All types'||r.kind===filter)&&[r.account,r.id].some(x=>x.toLowerCase().includes(q.trim().toLowerCase()))&&(status==='All scores'||(status==='Review'?r.review:status==='Unusual'?r.unusual:status==='Checked'?saved.includes(r.id):!saved.includes(r.id))))
  const size=page===0?6:15,start=Math.min(offset,Math.max(0,Math.floor((result.length-1)/size)*size))
@@ -149,7 +149,7 @@ function App(){
  const summary=[['Transactions',rows.length,ArrowLeftRight,'Scored events'],['Total volume',unit+num(Math.round(sum(rows))),Wallet,'In selected window'],['Flagged for review',review.length,Flag,'Score ≥ '+pct(md.threshold)],['Anomalies',rows.filter(r=>r.unusual).length,ScanLine,'Isolation Forest']]
  return <>
  {mobile&&<div className="shade" onClick={()=>menu(false)}/>}
- <nav className={mobile?'show':''}><div className="brand"><div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="3"><path d="M2 11Q10 4 17 10T31 9M2 17Q10 10 17 16T31 15M2 23Q10 16 17 22T31 21"/></svg></div>{hosted?<a href="./" style={{color:'inherit',textDecoration:'none',margin:0}}>FinStream <em>AI</em></a>:<>FinStream <em>AI</em></>}</div>
+ <nav className={mobile?'show':''}><div className="brand"><div><svg width="32" height="32" viewBox="0 0 44 28" fill="currentColor" aria-hidden="true"><path d="M1 27 14 1H44L40 8H20L18 12H34L30 19H14L10 27ZM16 27 19 21H27L24 27Z"/></svg></div>{hosted?<a href="./" style={{color:'inherit',textDecoration:'none',margin:0}}>FluxRook <em>AI</em></a>:<>FluxRook <em>AI</em></>}</div>
  <small>WORKSPACE</small>{nav.map(([name,Icon],i)=><button className={page===i?'active':''} key={i} aria-current={page===i?"page":undefined} onClick={()=>navigate(i)}><Icon size={18}/>{name}{i===2&&<b>{review.length}</b>}</button>)}
  {(!offline||hosted)&&<a className="lab" target="_blank" rel="noopener" href={hosted?'/evaluation.html':'/evaluation'}><BrainCircuit size={19}/>Threshold lab<ArrowUpRight size={16}/></a>}{hosted&&<button className="account" disabled={sync==="Saving…"} onClick={()=>{menu(false);showWorkspace(true)}}>{token?"My workspace":"Sign in"}</button>}<div className="profile"><strong>AR</strong><div>Aryanish Rathore<small>Data engineering</small></div></div></nav>
  <main><header className="top"><button className="burger" aria-label="Menu" onClick={()=>menu(true)}><Menu/></button><div className="crumb">Monitoring <ChevronRight size={14}/> <b>{nav[page][0]}</b></div>

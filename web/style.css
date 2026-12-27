@@ -109,7 +109,7 @@ article a{color:var(--accent)}.cold{background:var(--panel);color:var(--text);bo
 @media(max-width:760px){.tubes{padding:20px;min-height:205px;align-content:space-between}.tubes:before{background:linear-gradient(160deg,#080e24fa 0%,#080e24a8 38%,transparent 65%,#080e24b0)}.tubes .fx{top:auto;bottom:22px;right:15px}.tubes small{font-size:10px}.tubes .tools{width:auto}.tubes .primary,.tubes select{padding:10px 9px}.tubes .primary{font-size:11px}}
 @media(max-width:385px){.tubes{padding:14px}.tubes .fx{right:12px;bottom:16px;gap:4px}.fx button{padding:6px}.tubes .tools{gap:5px}.tubes .primary,.tubes select{padding:10px 6px;font-size:10px}}
 
-/* FinStream — cream and woodland themes */
+/* FluxRook — cream and woodland themes */
 body{--bg:#112b22;--panel:#1b382e;--panel2:#254738;--stroke:#365445;--faint:#304f40;--ink:#fff9e9;--text:#e1e6d7;--soft:#b1c6b5;--accent:#9ecb94;--mint:#b1dbab;--surface:var(--panel);background:var(--bg);font-size:14px}
 body.light{--bg:#fbf8ed;--panel:#fffdf6;--panel2:#f7f4e9;--stroke:#dcdccc;--faint:#e8e8d9;--ink:#173f31;--text:#3c5748;--soft:#586b5d;--accent:#296246;--mint:#285e45;--surface:var(--panel);background:var(--bg)}
 .brand,h1,h2,h3,.big,.ring b,.stat .big{font-family:Bodoni,Georgia,serif;font-weight:490;letter-spacing:-.035em}
