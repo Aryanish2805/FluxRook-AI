@@ -43,13 +43,14 @@ document.addEventListener('keydown',e=>{
 
 const root=document.documentElement,portal=document.querySelector('#portal'),about=document.querySelector('#about')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-root.classList.add('js')
+root.classList.add('js');root.classList.remove('opening')
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
  if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}
 }))
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))
 function scrollStage(){
- const p=reduced.matches?1:Math.max(0,Math.min(1,-portal.getBoundingClientRect().top/(portal.offsetHeight-portal.firstElementChild.offsetHeight)))
+ const raw=Math.max(0,Math.min(1,-portal.getBoundingClientRect().top/(portal.offsetHeight-portal.firstElementChild.offsetHeight)))
+ const p=reduced.matches?1:innerWidth<600?1-(1-raw)**1.7:raw
  portal.style.setProperty('--p',p)
  const d=reduced.matches?0:about.getBoundingClientRect().top/innerHeight
  about.querySelector('img').style.transform='translateY('+d*80+'px) rotate('+d*24+'deg)'
@@ -65,6 +66,7 @@ function stack(){
  cards.forEach((card,i)=>{
   const n=(i-index+cards.length)%cards.length
   card.inert=!!n
+  card.classList.toggle("front",!n)
   card.style.zIndex=3-n
   card.style.transform='translate('+n*4+'%,'+(-n*3)+'%) rotate('+n*4+'deg) scale('+(1-n*.035)+')'
  })
@@ -108,3 +110,13 @@ deck.onpointerup=e=>{
  if(Math.abs(dx)>deck.offsetWidth*.1){blockClick=true;flip(Math.sign(dx))}else stack()
 }
 deck.onpointercancel=deck.onlostpointercapture=e=>{if(e.pointerId===drag?.id){drag=null;stack()}}
+
+const ticks=document.querySelector('#ticks')
+for(let angle=0;angle<360;angle+=2){
+ const tick=document.createElementNS('http://www.w3.org/2000/svg','line')
+ tick.setAttribute('transform','rotate('+angle+')')
+ tick.setAttribute('y1',angle%10?281:271)
+ tick.setAttribute('y2',288)
+ ticks.append(tick)
+}
+document.querySelector('nav div').addEventListener('click',()=>toggleMenu(false))
