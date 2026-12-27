@@ -213,3 +213,11 @@ body.light .top{background:#f7f7f4}
 body.light .primary{background:#071521;border-color:#071521}
 body .tubes .backup{opacity:.12;filter:grayscale(1);mix-blend-mode:multiply}
 body.light .stat .icon,body.light .stat .spark{color:#071521}
+body,body :is(input,label,select,button,.mono,.big,.brand,h1,h2,h3,.stat .big){font-family:Inter,Arial,sans-serif!important}
+body .tubes h1,body h3,body .stat .big,body nav .brand{font-style:normal;font-weight:820;letter-spacing:-.05em}
+body nav button,body .primary,body .stat header{font-weight:670}
+body.light .tubes{background:#f3c9d1}
+body.light nav button.active{background:#071521;color:white}
+body.light nav button.active svg{color:white}
+body.light .stat .big{color:#070707}
+body .tubes canvas,body .tubes .backup{opacity:.08}
