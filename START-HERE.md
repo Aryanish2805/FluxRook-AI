@@ -4,7 +4,7 @@ Extract the entire folder before opening the files.
 
 - **Online** — https://finstream-aryanish.vercel.app/ shows the synthetic feed, risk models and cloud review workspaces. The hosting account uses trial resources.
 - **Offline** — open FinStream-Demo.html directly for 600 saved payments. Open model/Threshold-Lab.html for the interactive evaluation. No credentials or installations are needed.
-- **Local application** — install Python 3.12 and use the commands below. Open http://127.0.0.1:8000/home/ for the yellow homepage or http://127.0.0.1:8000/ for the dashboard. This runs a local simulator with SQLite. Review marks are local. The hosted key-based workspaces require Vercel private storage.
+- **Local application** — install Python 3.12 and use the commands below. Open http://127.0.0.1:8000/home/ for the editorial homepage or http://127.0.0.1:8000/ for the dashboard. This runs a local simulator with SQLite. Review marks are local. The hosted key-based workspaces require Vercel private storage.
 
 ## Windows PowerShell
 

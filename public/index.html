@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FDE047">
+<meta name="theme-color" content="#F7F7F4">
 <meta name="description" content="Explore 600 simulated transactions, inspect XGBoost risk scores and experiment with review thresholds in FinStream AI.">
 <title>FinStream AI — Transaction risk analytics</title>
-<link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="liquid.webp" as="image">
+<link rel="preload" href="./bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="folio.webp" as="image">
 
 <link rel="stylesheet" href="./aurora.css">
 </head>
@@ -19,40 +19,90 @@
 <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18M8 4v6m8 4v6"/></symbol>
 </defs></svg>
 
-<main><div class="yellow">
-<nav><a class="brand" href="#"><svg aria-hidden="true"><use href="#logo"/></svg>FinStream AI</a>
-<div><a href="#about">Overview</a><a href="#tools">Tools</a><a href="#types">Transactions</a><a href="dashboard.html#health">Pipeline</a></div>
+<div class="rail"></div>
+<main>
+<section class="stage hero" id="top"><div class="pin">
+<img class="still" src="folio.webp" alt="" fetchpriority="high">
+<nav><a href="#top" class="brand">FinStream <i>AI</i></a>
+<div><a href="#story">Overview</a><a href="#flow">Pipeline</a><a href="#tools">Tools</a><a href="#faq">FAQ</a></div>
 <button id="find" aria-label="Search commands"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
 <button class="menu" aria-expanded="false">Menu</button>
-<a class="pill solid" href="dashboard.html">Dashboard <span><svg class="out" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span></a></nav>
-<section id="hero">
-<div class="copy">
-<small class="badge"><i></i> Fraud detection simulator</small>
-<h1>Spot risk in<br>real time.</h1>
-<p>Follow simulated payments, see what triggered each alert, and test your review threshold.</p>
-<div class="actions"><a class="pill solid" href="dashboard.html">Open dashboard <span><svg class="out" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span></a><a class="pill" href="#tools">Explore tools <span>↓</span></a></div>
-</div>
-<div class="art"><img src="liquid.webp" alt="" fetchpriority="high">
-<div class="glass"><header><small>Transaction volume</small><a aria-label="Browse transactions" href="dashboard.html#transactions"><svg class="out" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></header>
-<b id="amount">₹78,12,419</b>
-<svg viewBox="0 0 300 52" preserveAspectRatio="none" role="img" aria-label="Payment volume per 20 transactions, oldest first"><polyline id="spark" points="0.0,36.3 10.3,31.6 20.7,34.8 31.0,41.0 41.4,18.2 51.7,42.0 62.1,24.3 72.4,41.7 82.8,26.4 93.1,29.3 103.4,25.8 113.8,19.5 124.1,20.4 134.5,33.0 144.8,30.6 155.2,17.8 165.5,3.0 175.9,12.0 186.2,16.0 196.6,25.2 206.9,30.4 217.2,43.0 227.6,25.1 237.9,25.5 248.3,36.6 258.6,22.0 269.0,36.5 279.3,43.3 289.7,41.7 300.0,42.7"/></svg>
-<div class="caption"><span id="feed">Saved sample</span><span id="size">600 payments</span></div>
-</div></div>
+<a class="btn" href="dashboard.html">Dashboard ↗</a></nav>
+<div class="title"><span class="hand">The art of detecting risk</span><h1 style="--chars:9">FinStream</h1></div>
+<div class="straps"><span>01 &nbsp; / &nbsp; Transaction intelligence</span><a href="#story">Scroll to explore ↓</a><span>Simulated payments</span></div>
+</div></section>
+
+<section class="band blush" id="story">
+<small>01 &nbsp; / &nbsp; The overview</small>
+<h2>Every payment has a history. <i>See what makes one stand out.</i></h2>
+<div class="columns">
+<div><h3>Follow the stream</h3><p>Watch the latest 600 simulated payments. Filter by account, payment type or review status.</p></div>
+<div><h3>Read the score</h3><p>Open a payment to see how its amount and the account’s recent activity affected the model’s score.</p></div>
+<div><h3>Test the cutoff</h3><p>Move the review threshold to see how many cases you catch and how many false alerts you create.</p></div>
+</div><a class="btn pink" href="dashboard.html#transactions">Explore transactions ↗</a>
 </section>
-<svg class="wave" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V17C1440 125 1260 148 1070 111S684 15 449 96S0 143 0 42Z"/></svg>
+<section class="stage strip"><div class="pin">
+<img src="edges.webp" loading="lazy" alt="Detail of the milled edges of stacked coins">
+<h2>Look a little <i>closer.</i></h2>
+<div class="caption"><small>02 &nbsp; / &nbsp; A closer look</small><p>A large transfer may be routine for one account and unusual for another.</p></div>
+</div></section>
+
+<section id="flow" class="band">
+<canvas aria-hidden="true"></canvas>
+<div><span class="hand">Follow the money</span><h2>One payment. <br><i>Six connections.</i></h2>
+<p>Kafka carries the events. SQLite keeps recent history. Spark groups payments by minute. Two models assess risk and unusual activity before you review the results.</p>
+<a class="btn" href="dashboard.html#health">Pipeline health ↗</a></div>
+<svg class="network" viewBox="0 0 560 540" role="img" aria-label="A payment connects to Kafka, SQLite, Spark, XGBoost, Isolation Forest and the review queue">
+<g class="paths"><line x1="280" y1="270" x2="280.0" y2="60.0"/><line x1="280" y1="270" x2="467.06" y2="165.0"/><line x1="280" y1="270" x2="467.06" y2="375.0"/><line x1="280" y1="270" x2="280.0" y2="480.0"/><line x1="280" y1="270" x2="92.94" y2="375.0"/><line x1="280" y1="270" x2="92.94" y2="165.0"/></g><g class="nodes"><circle cx="280.0" cy="60.0" r="59"/><text x="280.0" y="67.0">Kafka</text><circle cx="467.06" cy="165.0" r="59"/><text x="467.06" y="172.0">SQLite</text><circle cx="467.06" cy="375.0" r="59"/><text x="467.06" y="382.0">Spark</text><circle cx="280.0" cy="480.0" r="59"/><text x="280.0" y="487.0">XGBoost</text><circle cx="92.94" cy="375.0" r="59"/><text x="92.94" y="371.0">Isolation</text><text x="92.94" y="394.0">Forest</text><circle cx="92.94" cy="165.0" r="59"/><text x="92.94" y="172.0">Review</text></g><g class="core"><circle cx="280" cy="270" r="87"/><text x="280" y="277">Payment</text></g></svg>
+</section>
+
+<section class="stage notes" id="notes"><div class="pin">
+<div class="steps"><small>03 &nbsp; / &nbsp; Inside the system</small>
+<h2>From signal <br>to <i>review.</i></h2>
+<div><em>01</em><b>Simulation</b><span>1 event / second</span></div>
+<div><em>02</em><b>History</b><span>12 hours retained</span></div>
+<div><em>03</em><b>Scoring</b><span>On request</span></div>
+<div><em>04</em><b>Analytics</b><span>Every 10 minutes</span></div>
 </div>
-<div class="ticker" aria-label="Project technologies"><div><div><span>Apache Kafka</span><span>✦</span><span>XGBoost</span><span>✦</span><span>FastAPI</span><span>✦</span><span>Apache Spark</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>ClickHouse</span><span>✦</span></div><div aria-hidden="true"><span>Apache Kafka</span><span>✦</span><span>XGBoost</span><span>✦</span><span>FastAPI</span><span>✦</span><span>Apache Spark</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>ClickHouse</span><span>✦</span></div></div></div>
-<section id="about"><img src="liquid.webp" alt=""><div class="reveal"><small>How it works</small>
-<h2>Follow a payment from the transaction feed to the <em>review queue.</em> See which factors moved its risk score.</h2>
-<a class="pill" href="dashboard.html#transactions">Browse transactions</a></div></section>
-<section id="tools"><div class="reveal"><small>Interactive tools</small><h2>Select a tool</h2><p>Inspect flagged payments, compare model results across 9,000 test transactions, or change the cutoff and see how many cases you miss.</p>
-<a class="pill solid" id="open" href="dashboard.html#review">Review queue</a> <button class="pill" id="next">Next tool →</button></div>
-<div class="stack"><div id="deck" tabindex="0" role="group" aria-label="Analysis tools. Use left and right arrows to cycle."><article><small>FS — 01 / 03</small><img draggable="false" src="liquid.webp" loading="lazy" alt=""><a draggable="false" href="dashboard.html#review">Review queue</a></article><article><small>FS — 02 / 03</small><img draggable="false" src="interchange.webp" loading="lazy" alt=""><a draggable="false" href="dashboard.html#model">Model performance</a></article><article><small>FS — 03 / 03</small><img draggable="false" src="circuit.webp" loading="lazy" alt=""><a draggable="false" href="evaluation.html">Threshold lab</a></article></div><div class="hint">Drag or use ← → <output aria-live="polite">● ○ ○</output></div></div></section>
-<section id="types"><small>Snapshot · 24 Dec 2026</small><h2 class="reveal">In the stream</h2><a href="dashboard.html#transactions"><small>01</small>Payment<span>214 events</span></a><a href="dashboard.html#transactions"><small>02</small>Cash Out<span>178 events</span></a><a href="dashboard.html#transactions"><small>03</small>Transfer<span>168 events</span></a><a href="dashboard.html#transactions"><small>04</small>Cash In<span>29 events</span></a><a href="dashboard.html#transactions"><small>05</small>Debit<span>11 events</span></a></section>
-<section id="events"><small>Snapshot · UTC</small><h2 class="reveal">Sample activity</h2><table><thead><tr><th>Type</th><th>Sequence</th><th>Received</th><th>Amount</th></tr></thead><tbody><tr><td>Cash Out</td><td>15600</td><td>24 Dec 2026 · 07:34:43</td><td>₹1,563.59</td></tr><tr><td>Cash Out</td><td>15599</td><td>24 Dec 2026 · 07:34:43</td><td>₹1,186.80</td></tr><tr><td>Transfer</td><td>15598</td><td>24 Dec 2026 · 07:34:43</td><td>₹3,068.19</td></tr><tr><td>Debit</td><td>15597</td><td>24 Dec 2026 · 07:34:43</td><td>₹8,375.52</td></tr></tbody></table></section>
-<section id="end"><div class="row"><div><small>FinStream AI</small><h2 class="reveal">Ready to dive in?</h2><p>The dashboard simulates payments. Download a fixed sample for offline use.</p></div><div><a class="pill" href="dashboard.html">Dashboard</a> <a class="pill" href="dashboard.html" download="FinStream-Demo.html">Download demo ↓</a></div></div>
-<footer><a href="https://github.com/Aryanish2805/FinStream-AI">GitHub</a><a href="https://github.com/Aryanish2805/FinStream-AI/blob/main/GUIDE.md">Docs</a><a href="#">Back to top ↑</a></footer><strong>FinStream</strong></section>
-</main><dialog aria-label="Quick search">
+<figure><img loading="lazy" src="lens.webp" alt="A magnifying glass resting against a stack of coins"><a href="dashboard.html#review">Review queue ↗</a></figure>
+</div></section>
+
+<section class="band paper" id="results-band"><small>04 &nbsp; / &nbsp; Model evaluation</small>
+<h2>The test <i>results.</i></h2><p>Measured on 9,000 held-out synthetic payments. These results describe the simulator only.</p>
+<div class="metrics">
+<div><b>Precision</b><i>Of 140 flagged payments, 122 were fraud cases.</i><em data-count>87.14%</em></div>
+<div><b>Recall</b><i>The model caught 122 of 229 fraud cases.</i><em data-count>53.28%</em></div>
+<div><b>F1 score</b><i>The harmonic mean of precision and recall.</i><em data-count>66.12%</em></div>
+</div><a class="btn" href="evaluation.html">Test a different threshold ↗</a>
+</section>
+
+<section class="band" id="tools"><small>05 &nbsp; / &nbsp; The workspace</small>
+<h2>Choose your <i>view.</i></h2>
+<div class="gallery">
+<a href="dashboard.html#transactions"><img loading="lazy" src="folio.webp" alt=""><span>Transactions ↗</span></a>
+<a href="dashboard.html#model"><img loading="lazy" src="edges.webp" alt=""><span>Model performance ↗</span></a>
+<a href="dashboard.html#review"><img loading="lazy" src="lens.webp" alt=""><span>Review queue ↗</span></a>
+<a href="dashboard.html#health"><img loading="lazy" src="edges.webp" alt=""><span>Pipeline health ↗</span></a>
+</div></section>
+
+<section class="band samples"><div><small>06 &nbsp; / &nbsp; Saved sample</small><h2>A moment  <br><i>in the feed.</i></h2><p>Three consecutive payments from the offline demo, recorded on 24 December 2026.</p>
+<button id="next" class="btn">Next payment →</button> <button id="pause" class="btn">Pause</button></div>
+<div id="deck" tabindex="0" role="group" aria-label="Sample payments. Use arrow keys to switch.">
+<article><small>Payment № 15600</small><b>₹1,563.59</b><i>Cash out</i></article>
+<article><small>Payment № 15599</small><b>₹1,186.80</b><i>Cash out</i></article>
+<article><small>Payment № 15598</small><b>₹3,068.19</b><i>Transfer</i></article>
+</div></section>
+<section class="band blush" id="faq"><span class="hand">Good to know</span><h2>Questions <i>&amp; answers.</i></h2>
+<details><summary>Are these real payments?</summary><p>No. The simulator generates synthetic events. No bank connection or personal financial information is required.</p></details>
+<details><summary>Does a high score mean fraud?</summary><p>A high score marks a case for review. The score is uncalibrated and does not establish that fraud occurred.</p></details>
+<details><summary>Where do my review marks go?</summary><p>Guest marks stay in your browser. Sign in with a private workspace key to save checked payment IDs across devices. Keep the key safe because it cannot be recovered.</p></details>
+<details><summary>Can I use FinStream offline?</summary><p>Yes. Download the self-contained demo to explore a fixed sample of 600 scored payments without an internet connection.</p></details>
+</section>
+<footer class="band">
+<div class="flowing"><a href="dashboard.html">Open dashboard</a><a href="dashboard.html" download="FinStream-Demo.html">Download demo</a><a href="https://github.com/Aryanish2805/FinStream-AI">View source</a></div>
+<div class="foot"><span>FinStream AI</span><a href="#top">Back to top ↑</a></div></footer>
+</main>
+<dialog aria-label="Quick search">
 <section class="launcher" aria-label="FinStream command menu">
 <label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Find a command" autocomplete="off" aria-label="Find a command" aria-controls="results"></label>
 <div id="results">

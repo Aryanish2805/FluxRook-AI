@@ -222,7 +222,7 @@ The interactive tubes are inspired by [Kevin Levron’s Tubes Cursor](https://ww
 
 ## Public landing page
 
-The hosted dashboard requires the cloud API. Open FinStream-Demo.html locally for the offline version. The homepage uses local Inter typography, a floating volume chart, a keyboard-accessible deck and the launcher in launcher.js. Press / to search, navigate with arrows and press Enter, or use 1 through 4 outside the input. The download link saves the self-contained dashboard. The public dashboard supports #transactions, #review, #model and #health deep links. To rebuild it from web/, use node build.cjs snapshot.json ../public/dashboard.html with synthetic data only. Preserve the separate landing page at public/index.html.
+The hosted dashboard requires the cloud API. Open FinStream-Demo.html locally for the offline version. The homepage uses Bodoni Moda typography, three scroll stages, a six-node payment diagram, a keyboard-accessible deck and the launcher in launcher.js. Press / to search, navigate with arrows and press Enter, or use 1 through 4 outside the input. The download link saves the self-contained dashboard. The public dashboard supports #transactions, #review, #model and #health deep links. To rebuild it from web/, use node build.cjs snapshot.json ../public/dashboard.html with synthetic data only. Preserve the separate landing page at public/index.html.
 
 ## Cloud deployment and checks
 

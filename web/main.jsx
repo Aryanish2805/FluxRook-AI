@@ -33,7 +33,7 @@ function Workspace({token,close,session}){
  <p role="status">{busy?'Connecting…':error}</p></aside></div>
 }
 const nav=[['Overview',LayoutDashboard],['Transactions',ArrowLeftRight],['Review queue',ShieldAlert],['Model performance',BrainCircuit],['Pipeline health',Activity]]
-const colors=['#fde047','#ffffff','#777777','#ffb33e','#424242']
+const colors=['#071521','#aeb1a0','#ef6f79','#977784','#999999']
 const kinds=['TRANSFER','CASH_OUT','PAYMENT','CASH_IN','DEBIT']
 const label=s=>s[0]+s.slice(1).toLowerCase().replace('_',' ')
 const pct=x=>(100*x).toFixed(1)+'%'
@@ -117,8 +117,8 @@ function Spark({rows,index}){
  return <svg className="spark" viewBox="0 0 88 30" aria-hidden="true"><defs><linearGradient id={'mini'+index} x2="0" y2="1"><stop stopColor="currentColor" stopOpacity=".34"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/></linearGradient></defs><path d={path+' L88 30 H0 Z'} fill={'url(#mini'+index+')'}/><path d={path} stroke="currentColor" fill="none" strokeWidth="1.8" strokeLinejoin="round"/></svg>
 }
 function App(){
- const [light,theme]=state(()=>{try{return localStorage.getItem('fs-label-mode')==='light'}catch{return false}})
- effect(()=>{document.body.classList.toggle('light',light);try{localStorage.setItem('fs-label-mode',light?'light':'dark')}catch{}},[light])
+ const [light,theme]=state(()=>{try{return localStorage.getItem('fs-paper-mode')!=='dark'}catch{return true}})
+ effect(()=>{document.body.classList.toggle('light',light);try{localStorage.setItem('fs-paper-mode',light?'light':'dark')}catch{}},[light])
 
  const [d,data]=state(window.snapshot),[failed,fail]=state(false),[paused,pause]=state(false),[page,go]=state(()=>Math.max(0,['overview','transactions','review','model','health'].indexOf(location.hash.slice(1)))),[mobile,menu]=state(false),[row,open]=state(null),[count,limit]=state(600),[q,search]=state(''),[filter,choose]=state('All types'),[status,change]=state('All scores'),[offset,move]=state(0)
  const [saved,save]=state(guestMarks),[token,login]=state(''),[workspace,showWorkspace]=state(false),[sync,setSync]=state('')
