@@ -7,3 +7,5 @@
 !dags/
 !dags/*.py
 !report_template.html
+!public/
+!public/**

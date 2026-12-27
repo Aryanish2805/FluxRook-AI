@@ -18,6 +18,10 @@ def check(base,stack=False):
             assert data['model']['version']==health['model']
             assert len(data['rows'])==600
             assert client.get('/api/reviews').status_code==401
+            from datetime import datetime,timezone
+            minutes=get('minutes')['minutes']
+            timestamp=datetime.fromisoformat(minutes[0]['minute_utc']).replace(tzinfo=timezone.utc)
+            assert minutes[0]['transactions']==60 and abs(time.time()-timestamp.timestamp())<1800
         time.sleep(5)
         nxt=get('overview')
         assert nxt['source']=='Kafka', nxt['source']

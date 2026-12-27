@@ -41,25 +41,16 @@ document.addEventListener('keydown',e=>{
  }else if(e.key==='Enter'&&(e.target===input||e.target===document.body)){e.preventDefault();visible[current]?.click()}
 })
 
-const root=document.documentElement,portal=document.querySelector('#portal'),about=document.querySelector('#about')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-root.classList.add('js');root.classList.remove('opening')
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}
-}))
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))
-function scrollStage(){
- const raw=Math.max(0,Math.min(1,-portal.getBoundingClientRect().top/(portal.offsetHeight-portal.firstElementChild.offsetHeight)))
- const p=reduced.matches?1:innerWidth<600?1-(1-raw)**1.7:raw
- portal.style.setProperty('--p',p)
- const d=reduced.matches?0:about.getBoundingClientRect().top/innerHeight
- about.querySelector('img').style.transform='translateY('+d*80+'px) rotate('+d*24+'deg)'
+const root=document.documentElement
+root.classList.add('js')
+if(!reduced.matches&&'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}
+ }))
+ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))
+ root.classList.add('motion')
 }
-function motion(){root.classList.toggle('motion',!reduced.matches);scrollStage()}
-motion()
-reduced.onchange=motion
-window.addEventListener('scroll',scrollStage,{passive:true})
-window.addEventListener('resize',scrollStage)
 const deck=document.querySelector('#deck'),cards=[...deck.children],openTool=document.querySelector('#open')
 let index=0,drag=null,busy=false,blockClick=false
 function stack(){
@@ -111,12 +102,26 @@ deck.onpointerup=e=>{
 }
 deck.onpointercancel=deck.onlostpointercapture=e=>{if(e.pointerId===drag?.id){drag=null;stack()}}
 
-const ticks=document.querySelector('#ticks')
-for(let angle=0;angle<360;angle+=2){
- const tick=document.createElementNS('http://www.w3.org/2000/svg','line')
- tick.setAttribute('transform','rotate('+angle+')')
- tick.setAttribute('y1',angle%10?281:271)
- tick.setAttribute('y2',288)
- ticks.append(tick)
-}
 document.querySelector('nav div').addEventListener('click',()=>toggleMenu(false))
+const sample=['amount','feed','size','spark'].map(id=>document.getElementById(id))
+const [amount,feed,size,spark]=sample
+const original=[amount.textContent,size.textContent,spark.getAttribute('points')]
+async function refresh(){
+ try{
+  if(document.hidden)return
+  const res=await fetch('/api/overview',{signal:AbortSignal.timeout(8500)})
+  if(!res.ok)throw Error()
+  const {rows,source,last,now}=await res.json()
+  if(!rows?.length||now-last>30)throw Error()
+  const bins=[]
+  rows.reverse().forEach((r,i)=>{const k=Math.floor(i/20);bins[k]=(bins[k]||0)+r.cents})
+  const peak=Math.max(...bins,1)
+  spark.setAttribute('points',bins.map((v,i)=>[i*300/Math.max(1,bins.length-1),49-v/peak*46].join(',')).join(' '))
+  amount.textContent='₹'+Math.round(bins.reduce((a,b)=>a+b,0)/100).toLocaleString('en-IN')
+  size.textContent=rows.length+' payments'
+  feed.textContent=source==='Kafka'?'Live · Kafka':'Simulated feed'
+ }catch{
+  amount.textContent=original[0];size.textContent=original[1];spark.setAttribute('points',original[2]);feed.textContent='Saved sample'
+ }finally{setTimeout(refresh,30000)}
+}
+if(location.protocol!=='file:')refresh()

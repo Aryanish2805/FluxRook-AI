@@ -33,7 +33,7 @@ function Workspace({token,close,session}){
  <p role="status">{busy?'Connecting…':error}</p></aside></div>
 }
 const nav=[['Overview',LayoutDashboard],['Transactions',ArrowLeftRight],['Review queue',ShieldAlert],['Model performance',BrainCircuit],['Pipeline health',Activity]]
-const colors=['#978e81','#b3bfc1','#777f83','#d9c9af','#595f66']
+const colors=['#fde047','#ffffff','#777777','#ffb33e','#424242']
 const kinds=['TRANSFER','CASH_OUT','PAYMENT','CASH_IN','DEBIT']
 const label=s=>s[0]+s.slice(1).toLowerCase().replace('_',' ')
 const pct=x=>(100*x).toFixed(1)+'%'
@@ -85,7 +85,7 @@ function Details({row,close,unit,done,toggle,token,sync}){
  <div className="line">Isolation Forest<b>{row.unusual?'Unusual':'Typical'}</b></div>
  <div className="line">Rule check<b>{row.reason}</b></div>
  <h3>What influenced this score?</h3><p>SHAP contributions in log-odds. Orange raises the score, teal lowers it.</p>
- {drivers.slice(0,5).map(([name,value])=><div className="driver" key={name}><header>{name}<b>{value>0?'+':''}{value.toFixed(3)}</b></header><div><i style={{width:Math.abs(value)/(Math.abs(drivers[0][1])||1)*100+'%',background:value>0?'#eb944b':'#058375'}}/></div></div>)}
+ {drivers.slice(0,5).map(([name,value])=><div className="driver" key={name}><header>{name}<b>{value>0?'+':''}{value.toFixed(3)}</b></header><div><i style={{width:Math.abs(value)/(Math.abs(drivers[0][1])||1)*100+'%',background:value>0?'#ffb33e':'#058375'}}/></div></div>)}
  <button className="primary" disabled={sync==='Saving…'} onClick={toggle}>{done?'Reopen case':'Mark as checked'}</button><p>{sync||(token?'Private workspace':'Review status is saved in this browser only.')}</p></aside></div>
 }
 function Health({d,paused,failed}){
@@ -96,7 +96,9 @@ function Health({d,paused,failed}){
  update();let t=setInterval(update,15000);return()=>{active=false;clearInterval(t)}},[paused,d.source])
  let spark=hosted&&d.source!=='Kafka'?null:info.minutes?.minutes?.[0],wh=info.warehouse
  return <article><h3>Observed pipeline signals</h3><p>Based on application responses and stored events. Service processes are not probed directly.</p>
- {[[hosted?'Cloud API':'FastAPI',offline?'Offline snapshot':failed?'Unreachable':paused?'Paused':'Responding'],[d.source+' input',d.last?Math.max(0,d.now-d.last)+'s since receipt':'No live input'],['Model worker',snapshot?'Saved scores':d.worker?d.pending+' waiting':'Stopped'],['Spark • latest minute',spark?spark.minute_utc+' UTC':hosted&&(d.source!=='Kafka'||!info.minutes?.enabled)?'Not connected':offline?'Offline':info.minutes===null?'Unavailable':info.minutes?'No snapshot':'Checking'],['ClickHouse',wh?.enabled?wh.customers.length+' top accounts returned':hosted?'Not connected':offline?'Offline':wh===null?'Unavailable':wh?'Disabled':'Checking']].map(([a,b])=><div className="line" key={a}>{a}<b>{b}</b></div>)}
+ {[[hosted?'Cloud API':'FastAPI',offline?'Offline snapshot':failed?'Unreachable':paused?'Paused':'Responding'],[d.source+' input',d.last?Math.max(0,d.now-d.last)+'s since receipt':'No live input'],['Model worker',snapshot?'Saved scores':d.worker?d.pending+' waiting':'Stopped'],['Spark • latest minute',spark?spark.minute_utc+' UTC':hosted&&(d.source!=='Kafka'||!info.minutes?.enabled)?'Not connected':offline?'Offline':info.minutes===null?'Unavailable':info.minutes?'No snapshot':'Checking'],...(hosted?[]:[['ClickHouse',wh?.enabled?wh.customers.length+' top accounts returned':hosted?'Not connected':offline?'Offline':wh===null?'Unavailable':wh?'Disabled':'Checking']])].map(([a,b])=><div className="line" key={a}>{a}<b>{b}</b></div>)}
+ {hosted&&spark&&<><h3>Recent Spark summaries</h3><p>Complete minutes of synthetic payments, refreshed every ten minutes. Alerts use the large-payment rule.</p>
+ {info.minutes.minutes.slice(0,5).map(m=><div className="line" key={m.minute_utc}><span>{m.minute_utc.slice(11,16)} UTC · {m.transactions} events</span><b>{num(m.cents/100)} INR · {m.alerts} alerts</b></div>)}</>}
  {wh?.enabled&&<><h3>Warehouse · top accounts</h3>{wh.customers.map(r=><div className="line" key={r.account}>{r.account}<b>₹{num(Number(r.total_paise)/100)}</b></div>)}</>}</article>
 }
 function Kind({type}){

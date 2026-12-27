@@ -135,6 +135,22 @@ def warehouse_report():
     except (OSError, ValueError, KeyError) as exc:
         raise HTTPException(503,'Warehouse starting or unavailable') from exc
 
+# Keep the dashboard at / for existing clients. Expose only the site assets.
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
+
+@app.get('/home/dashboard.html')
+def local_dashboard():
+    return RedirectResponse('/')
+
+@app.get('/home/evaluation.html')
+def local_lab():
+    return RedirectResponse('/evaluation')
+
+if Path('public').is_dir():
+    app.mount('/home', StaticFiles(directory='public',html=True),name='home')
+
 if __name__=='__main__':
     import uvicorn
     uvicorn.run(app, host='127.0.0.1', port=8000)
